@@ -30,13 +30,19 @@
 
 ## 构建
 
-```bash
-# 本机
-go build -trimpath -ldflags="-s -w" -o dist/dscan.exe .
+源码位于 `src/`，根目录 `Makefile` 是构建入口：
 
-# 全平台静态构建（windows/linux/darwin, amd64/arm64）
-./build.sh          # bash
-./build.ps1         # PowerShell
+```bash
+make                 # 本机 -> dist/dscan(.exe)
+make windows-amd64   # 单目标
+make cross           # windows/linux/darwin，amd64/arm64 -> dist/
+make test            # go test ./...
+```
+
+Windows 上用 `mingw32-make` 替代 `make`。Go 不在 PATH 时显式传入：
+
+```bash
+mingw32-make GO=D:/Tools/go/bin/go.exe cross
 ```
 
 产物在 `dist/`，`CGO_ENABLED=0` 保证无 C 运行时依赖。

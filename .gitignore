@@ -1,7 +1,10 @@
 # Build output
-/dist/
+/dist/*
+!/dist/.gitkeep
 /*.exe
 /*.test
+/src/*.exe
+/src/*.test
 /runs/
 
 # Runtime
